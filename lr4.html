@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои файлы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <div class="logo-img"><img src="Star.png" alt="Логотип"></div>
+                <div class="logo-text">Вариант 8</div>
+            </div>
+
+            <div class="search">
+                <input type="text" placeholder="Поиск файлов...">
+            </div>
+
+            <nav class="nav">
+                <div class="nav-item active">
+                    <img src="Icon.png" alt="" class="nav-icon"> Все файлы
+                </div>
+                <div class="nav-separator"></div>
+                <div class="nav-item">
+                    <img src="Favstar.png" alt="" class="nav-icon"> Избранное
+                </div>
+                <div class="nav-item">
+                    <img src="Trashbin.png" alt="" class="nav-icon"> Корзина
+                </div>
+            </nav>
+        </div>
+
+        <div class="copyright">
+            © Вариант 8<br>
+            Панюшкин Фёдор,<br>
+            группа АС-23-1
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="header-divider"></div>
+
+        <header class="header">
+            <h1 class="page-title">Ваши файлы</h1>
+            <div class="sort">
+                <select>
+                    <option>По умолчанию</option>
+                    <option>Сначала новые</option>
+                    <option>Сначала старые</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все файлы</button>
+            <button class="filter-btn" data-filter="pdf">PDF</button>
+            <button class="filter-btn" data-filter="doc">DOC</button>
+            <button class="filter-btn" data-filter="xls">XLS</button>
+            <button class="filter-btn" data-filter="png">PNG</button>
+        </div>
+
+        <div class="files-grid">
+            <div class="file-card" data-type="pdf" data-date="2025-12-16T12:00">
+                <div class="file-preview"><img src="pdf.png" alt="PDF"></div>
+                <div class="file-info">
+                    <h3>Супер важный PDF-файл с расписанием на 2023 год</h3>
+                    <div class="file-meta">Создал: <span>Островский Константин</span></div>
+                    <div class="file-date">Последние изменения: 16.12.2025, 12:00</div>
+                </div>
+            </div>
+
+            <div class="file-card" data-type="doc" data-date="2025-11-17T12:00">
+                <div class="file-preview"><img src="doc.png" alt="DOC"></div>
+                <div class="file-info">
+                    <h3>Критерии оценки на экзамене в 2023 году</h3>
+                    <div class="file-meta">Создал: <span>Островский Константин</span></div>
+                    <div class="file-date">Последние изменения: 17.11.2025, 12:00</div>
+                </div>
+            </div>
+
+            <div class="file-card" data-type="xls" data-date="2025-06-17T12:00">
+                <div class="file-preview"><img src="xls.png" alt="XLS"></div>
+                <div class="file-info">
+                    <h3>Табличка со списком покупок</h3>
+                    <div class="file-meta">Создал: <span>Островский Константин</span></div>
+                    <div class="file-date">Последние изменения: 17.06.2025, 12:00</div>
+                </div>
+            </div>
+
+            <div class="file-card" data-type="png" data-date="2024-12-17T12:00">
+                <div class="file-preview"><img src="png.png" alt="Фото"></div>
+                <div class="file-info">
+                    <h3>Фотка с отпуска, в который я так хочу вернуться…</h3>
+                    <div class="file-meta">Создал: <span>Островский Константин</span></div>
+                    <div class="file-date">Последние изменения: 17.12.2024, 12:00</div>
+                </div>
+            </div>
+            <div class="no-results">Список пуст</div>
+        </div>
+    </main>
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span id="modal-close" class="modal-close">&times;</span>
+            <div id="modal-file-preview" class="file-preview"></div>
+            <div id="modal-file-info" class="file-info"></div>
+            <div class="modal-actions">
+                <button id="add-to-favorites">Добавить в избранное</button>
+                <button id="add-to-trash">Добавить в корзину</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
